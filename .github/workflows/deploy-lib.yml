@@ -35,6 +35,9 @@ jobs:
   build:
     name: Lint, build and publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,10 +58,11 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Update npm
+        run: npm install --global npm@latest
+
       - name: Publish package on NPM
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   notify-success:
     name: Notify published
