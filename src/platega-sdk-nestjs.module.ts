@@ -1,4 +1,4 @@
-import { DynamicModule, Global, Module, Provider } from '@nestjs/common';
+import { DynamicModule, Global, Inject, Module, Provider } from '@nestjs/common';
 import { MODULE_NAME } from './common/constants';
 import { createPlategaSdkFactory } from './common/utils';
 import {
@@ -14,7 +14,7 @@ import { IPlategaModuleOptions } from './interfaces';
 @Global()
 @Module({})
 export class PlategaNestjsModule extends ConfigurableModuleClass {
-    constructor(private readonly moduleRef: ModuleRef) {
+    constructor(@Inject(ModuleRef) private readonly moduleRef: ModuleRef) {
         super();
     }
 

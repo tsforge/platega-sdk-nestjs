@@ -1,6 +1,6 @@
 {
     "name": "@tsforge7/platega-sdk-nestjs",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "main": "build/index.js",
     "types": "build/index.d.ts",
     "files": [
@@ -13,7 +13,8 @@
         "build": "tsc",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
-        "format": "prettier --write \"src/**/*.ts\" \"*.md\""
+        "format": "prettier --write \"src/**/*.ts\" \"*.md\"",
+        "test": "npm run build && node --test test/*.spec.mjs"
     },
     "repository": {
         "type": "git",
@@ -47,6 +48,7 @@
     ],
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@nestjs/testing": "^11.2.12",
         "@tsforge7/platega-sdk": "^0.1.7",
         "@types/node": "^26.1.2",
         "eslint": "^10.8.0",
